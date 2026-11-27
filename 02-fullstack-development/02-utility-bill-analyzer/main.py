@@ -20,6 +20,7 @@ print("Utility Bill Analyzer")
 print()
 print("1. Add Bill")
 print("2. View Report")
+print("3. Exit")
 
 choice = input("Choose an option: ")
 
@@ -151,6 +152,9 @@ elif choice == "2":
         print("End of Report")
     else:
         print("No bills found.")
+
+elif choice == "3":
+    print("Goodbye!")
 
 else:
     print("Invalid option")
