@@ -16,145 +16,146 @@ VALID_MONTHS = [
     "December"
 ]
 
-print("Utility Bill Analyzer")
-print()
-print("1. Add Bill")
-print("2. View Report")
-print("3. Exit")
+while True:
+    print("Utility Bill Analyzer")
+    print()
+    print("1. Add Bill")
+    print("2. View Report")
+    print("3. Exit")
 
-choice = input("Choose an option: ")
+    choice = input("Choose an option: ")
 
-if choice == "1":
-    print("Add Bill Selected")
-
-    while True:
-        year = input("Enter year: ")
-
-        if len(year) == 4 and year.isdigit():
-            print("Valid input")
-            break
-        print("Invalid input. Please enter a 4-digit year.")
-
-    while True:
-        month = input("Enter month: ")
-
-        if month in VALID_MONTHS:
-            print("Valid month")
-            break
-        print("Invalid month. Please enter a full month name.")
-
-    file_exists = os.path.exists("bills.csv")
-    duplicate_found = False
-
-    if file_exists:
-        with open("bills.csv", "r") as file:
-            reader = csv.DictReader(file)
-
-            for row in reader:
-                if row["Year"] == year and row["Month"] == month:
-                    duplicate_found = True
-
-    if duplicate_found:
-        print(f"A bill already exists for {month} {year}")
-        print("Record was not saved.")
-    else:
-        while True:
-            electricity_cost = input("Enter electricity cost: ")
-
-            if electricity_cost.isdigit():
-                print("Valid input")
-                break
-            print("Invalid input. Please enter numbers only.")
+    if choice == "1":
+        print("Add Bill Selected")
 
         while True:
-            water_cost = input("Enter water cost: ")
+            year = input("Enter year: ")
 
-            if water_cost.isdigit():
+            if len(year) == 4 and year.isdigit():
                 print("Valid input")
                 break
-            print("Invalid input. Please enter numbers only.")
+            print("Invalid input. Please enter a 4-digit year.")
 
-        with open("bills.csv", "a") as file:
-            if not file_exists:
-                file.write("Year,Month,ElectricityCost,WaterCost\n")
-            file.write(f"{year},{month},{electricity_cost},{water_cost}\n")
-        print("Bill saved successfully.")
+        while True:
+            month = input("Enter month: ")
 
-elif choice == "2":
-    print("View Report selected")
+            if month in VALID_MONTHS:
+                print("Valid month")
+                break
+            print("Invalid month. Please enter a full month name.")
 
-    bills = []
-    if not os.path.exists("bills.csv"):
-        print("No bill data found yet.")
+        file_exists = os.path.exists("bills.csv")
+        duplicate_found = False
+
+        if file_exists:
+            with open("bills.csv", "r") as file:
+                reader = csv.DictReader(file)
+
+                for row in reader:
+                    if row["Year"] == year and row["Month"] == month:
+                        duplicate_found = True
+
+        if duplicate_found:
+            print(f"A bill already exists for {month} {year}")
+            print("Record was not saved.")
+        else:
+            while True:
+                electricity_cost = input("Enter electricity cost: ")
+
+                if electricity_cost.isdigit():
+                    print("Valid input")
+                    break
+                print("Invalid input. Please enter numbers only.")
+
+            while True:
+                water_cost = input("Enter water cost: ")
+
+                if water_cost.isdigit():
+                    print("Valid input")
+                    break
+                print("Invalid input. Please enter numbers only.")
+
+            with open("bills.csv", "a") as file:
+                if not file_exists:
+                    file.write("Year,Month,ElectricityCost,WaterCost\n")
+                file.write(f"{year},{month},{electricity_cost},{water_cost}\n")
+            print("Bill saved successfully.")
+
+    elif choice == "2":
+        print("View Report selected")
+
+        bills = []
+        if not os.path.exists("bills.csv"):
+            print("No bill data found yet.")
+        else:
+            with open("bills.csv", "r") as file:
+                reader = csv.DictReader(file)
+                for row in reader:
+                    bills.append(row)
+
+        if bills:
+            print("Utility Bill Analyzer")
+            print("UTILITY BILL REPORT")
+            print("-------------------")
+            print()
+            print(f"Records Analyzed: {len(bills)}")
+            print()
+
+            total_electricity = 0
+            for bill in bills:
+                total_electricity += int(bill["ElectricityCost"])
+            print(f"Total Electricity Cost: {total_electricity}")
+
+            total_water = 0
+            for bill in bills:
+                total_water += int(bill["WaterCost"])
+            print(f"Total Water Cost: {total_water}")
+
+            combined_total = total_electricity + total_water
+            print(f"Total Utility Cost: {combined_total}")
+
+            average_electricity = total_electricity / len(bills)
+            print(f"Average Electricity Cost: {average_electricity:.2f}")
+
+            average_water = total_water / len(bills)
+            print(f"Average Water Cost: {average_water:.2f}")
+
+            average_combined = combined_total / len(bills)
+            print(f"Average Utility Cost: {average_combined:.2f}")
+
+            highest_month = bills[0]["Month"]
+            highest_cost = int(bills[0]["ElectricityCost"]) + int(bills[0]["WaterCost"])
+
+            lowest_month = bills[0]["Month"]
+            lowest_cost = int(bills[0]["ElectricityCost"]) + int(bills[0]["WaterCost"])
+
+            highest_year = bills[0]["Year"]
+            lowest_year = bills[0]["Year"]
+
+            for bill in bills:
+                monthly_total = int(bill["ElectricityCost"]) + int(bill["WaterCost"])
+
+                if monthly_total > highest_cost:
+                    highest_cost = monthly_total
+                    highest_month = bill["Month"]
+                    highest_year = bill["Year"]
+
+                if monthly_total < lowest_cost:
+                    lowest_cost = monthly_total
+                    lowest_month = bill["Month"]
+                    lowest_year = bill["Year"]
+
+            print(f"Highest Expense Month: {highest_month} {highest_year} ({highest_cost})")
+            print(f"Lowest Expense Month: {lowest_month} {lowest_year} ({lowest_cost})")
+
+            print()
+            print("-------------------")
+            print("End of Report")
+        else:
+            print("No bills found.")
+
+    elif choice == "3":
+        print("Goodbye!")
+        break
     else:
-        with open("bills.csv", "r") as file:
-            reader = csv.DictReader(file)
-            for row in reader:
-                bills.append(row)
-
-    if bills:
-        print("Utility Bill Analyzer")
-        print("UTILITY BILL REPORT")
-        print("-------------------")
-        print()
-        print(f"Records Analyzed: {len(bills)}")
-        print()
-
-        total_electricity = 0
-        for bill in bills:
-            total_electricity += int(bill["ElectricityCost"])
-        print(f"Total Electricity Cost: {total_electricity}")
-
-        total_water = 0
-        for bill in bills:
-            total_water += int(bill["WaterCost"])
-        print(f"Total Water Cost: {total_water}")
-
-        combined_total = total_electricity + total_water
-        print(f"Total Utility Cost: {combined_total}")
-
-        average_electricity = total_electricity / len(bills)
-        print(f"Average Electricity Cost: {average_electricity:.2f}")
-
-        average_water = total_water / len(bills)
-        print(f"Average Water Cost: {average_water:.2f}")
-
-        average_combined = combined_total / len(bills)
-        print(f"Average Utility Cost: {average_combined:.2f}")
-
-        highest_month = bills[0]["Month"]
-        highest_cost = int(bills[0]["ElectricityCost"]) + int(bills[0]["WaterCost"])
-
-        lowest_month = bills[0]["Month"]
-        lowest_cost = int(bills[0]["ElectricityCost"]) + int(bills[0]["WaterCost"])
-
-        highest_year = bills[0]["Year"]
-        lowest_year = bills[0]["Year"]
-
-        for bill in bills:
-            monthly_total = int(bill["ElectricityCost"]) + int(bill["WaterCost"])
-
-            if monthly_total > highest_cost:
-                highest_cost = monthly_total
-                highest_month = bill["Month"]
-                highest_year = bill["Year"]
-
-            if monthly_total < lowest_cost:
-                lowest_cost = monthly_total
-                lowest_month = bill["Month"]
-                lowest_year = bill["Year"]
-
-        print(f"Highest Expense Month: {highest_month} {highest_year} ({highest_cost})")
-        print(f"Lowest Expense Month: {lowest_month} {lowest_year} ({lowest_cost})")
-
-        print()
-        print("-------------------")
-        print("End of Report")
-    else:
-        print("No bills found.")
-
-elif choice == "3":
-    print("Goodbye!")
-
-else:
-    print("Invalid option")
+        print("Invalid option")
