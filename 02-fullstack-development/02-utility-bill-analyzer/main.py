@@ -54,7 +54,6 @@ while True:
                 for row in reader:
                     if row["Year"] == year and row["Month"] == month:
                         duplicate_found = True
-                        break
 
         if duplicate_found:
             print(f"A bill already exists for {month} {year}")
@@ -63,18 +62,22 @@ while True:
             while True:
                 electricity_cost = input("Enter electricity cost: ")
 
-                if electricity_cost.isdigit():
+                try: 
+                    float(electricity_cost)
                     print("Valid input")
                     break
-                print("Invalid input. Please enter numbers only.")
+                except ValueError:
+                    print("Invalid input.")
 
             while True:
                 water_cost = input("Enter water cost: ")
 
-                if water_cost.isdigit():
+                try:
+                    float(water_cost)
                     print("Valid input")
                     break
-                print("Invalid input. Please enter numbers only.")
+                except ValueError:
+                    print("Invalid input. Please enter numbers only.")
 
             with open("bills.csv", "a") as file:
                 if not file_exists:
@@ -104,16 +107,16 @@ while True:
 
             total_electricity = 0
             for bill in bills:
-                total_electricity += int(bill["ElectricityCost"])
-            print(f"Total Electricity Cost: {total_electricity}")
+                total_electricity += float(bill["ElectricityCost"])
+            print(f"Total Electricity Cost: {total_electricity:.2f}")
 
             total_water = 0
             for bill in bills:
-                total_water += int(bill["WaterCost"])
-            print(f"Total Water Cost: {total_water}")
+                total_water += float(bill["WaterCost"])
+            print(f"Total Water Cost: {total_water:.2f}")
 
             combined_total = total_electricity + total_water
-            print(f"Total Utility Cost: {combined_total}")
+            print(f"Total Utility Cost: {combined_total:.2f}")
 
             average_electricity = total_electricity / len(bills)
             print(f"Average Electricity Cost: {average_electricity:.2f}")
@@ -125,16 +128,16 @@ while True:
             print(f"Average Utility Cost: {average_combined:.2f}")
 
             highest_month = bills[0]["Month"]
-            highest_cost = int(bills[0]["ElectricityCost"]) + int(bills[0]["WaterCost"])
+            highest_cost = float(bills[0]["ElectricityCost"]) + float(bills[0]["WaterCost"])
 
             lowest_month = bills[0]["Month"]
-            lowest_cost = int(bills[0]["ElectricityCost"]) + int(bills[0]["WaterCost"])
+            lowest_cost = float(bills[0]["ElectricityCost"]) + float(bills[0]["WaterCost"])
 
             highest_year = bills[0]["Year"]
             lowest_year = bills[0]["Year"]
 
             for bill in bills:
-                monthly_total = int(bill["ElectricityCost"]) + int(bill["WaterCost"])
+                monthly_total = float(bill["ElectricityCost"]) + float(bill["WaterCost"])
 
                 if monthly_total > highest_cost:
                     highest_cost = monthly_total
@@ -146,8 +149,8 @@ while True:
                     lowest_month = bill["Month"]
                     lowest_year = bill["Year"]
 
-            print(f"Highest Expense Month: {highest_month} {highest_year} ({highest_cost})")
-            print(f"Lowest Expense Month: {lowest_month} {lowest_year} ({lowest_cost})")
+            print(f"Highest Expense Month: {highest_month} {highest_year} ({highest_cost:.2f})")
+            print(f"Lowest Expense Month: {lowest_month} {lowest_year} ({lowest_cost:.2f})")
 
             print()
             print("-------------------")
