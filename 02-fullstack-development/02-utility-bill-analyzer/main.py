@@ -54,6 +54,7 @@ while True:
                 for row in reader:
                     if row["Year"] == year and row["Month"] == month:
                         duplicate_found = True
+                        break
 
         if duplicate_found:
             print(f"A bill already exists for {month} {year}")
