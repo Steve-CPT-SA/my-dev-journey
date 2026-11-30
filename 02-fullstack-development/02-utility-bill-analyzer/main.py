@@ -16,6 +16,22 @@ VALID_MONTHS = [
     "December"
 ]
 
+def get_valid_year():
+    while True:
+        year = input("Enter year: ")
+        if len(year) == 4 and year.isdigit():
+            print ("Valid input")
+            return year
+        print("Invalid input. Please enter a 4-digit year.")
+
+def get_valid_month():
+    while True:
+        month = input("Enter month: ")
+        if month in VALID_MONTHS:
+                print("Valid month")
+                return month
+        print("Invalid month. Please enter a full month name.")
+
 while True:
     print("Utility Bill Analyzer")
     print()
@@ -28,21 +44,8 @@ while True:
     if choice == "1":
         print("Add Bill Selected")
 
-        while True:
-            year = input("Enter year: ")
-
-            if len(year) == 4 and year.isdigit():
-                print("Valid input")
-                break
-            print("Invalid input. Please enter a 4-digit year.")
-
-        while True:
-            month = input("Enter month: ")
-
-            if month in VALID_MONTHS:
-                print("Valid month")
-                break
-            print("Invalid month. Please enter a full month name.")
+        year = get_valid_year()
+        month = get_valid_month()
 
         file_exists = os.path.exists("bills.csv")
         duplicate_found = False
