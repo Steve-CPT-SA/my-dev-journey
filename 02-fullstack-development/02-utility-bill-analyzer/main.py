@@ -32,6 +32,16 @@ def get_valid_month():
                 return month
         print("Invalid month. Please enter a full month name.")
 
+def get_valid_cost(prompt):
+    while True:
+        cost = input(prompt)
+        try:
+            float(cost)
+            print("Valid input")
+            return cost
+        except ValueError:
+            print("Invalid input. Please enter a valid number.")
+
 while True:
     print("Utility Bill Analyzer")
     print()
@@ -62,25 +72,10 @@ while True:
             print(f"A bill already exists for {month} {year}")
             print("Record was not saved.")
         else:
-            while True:
-                electricity_cost = input("Enter electricity cost: ")
 
-                try: 
-                    float(electricity_cost)
-                    print("Valid input")
-                    break
-                except ValueError:
-                    print("Invalid input.")
+            electricity_cost = get_valid_cost("Enter electricity cost: ")
 
-            while True:
-                water_cost = input("Enter water cost: ")
-
-                try:
-                    float(water_cost)
-                    print("Valid input")
-                    break
-                except ValueError:
-                    print("Invalid input. Please enter numbers only.")
+            water_cost = get_valid_cost("Enter water cost: ")
 
             with open("bills.csv", "a") as file:
                 if not file_exists:
