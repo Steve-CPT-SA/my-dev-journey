@@ -74,7 +74,6 @@ while True:
         else:
 
             electricity_cost = get_valid_cost("Enter electricity cost: ")
-
             water_cost = get_valid_cost("Enter water cost: ")
 
             with open("bills.csv", "a") as file:
@@ -134,8 +133,14 @@ while True:
             highest_year = bills[0]["Year"]
             lowest_year = bills[0]["Year"]
 
+            year_totals = {}
+
             for bill in bills:
                 monthly_total = float(bill["ElectricityCost"]) + float(bill["WaterCost"])
+
+                if bill["Year"] not in year_totals:
+                    year_totals[bill["Year"]] = 0
+                year_totals[bill["Year"]] += monthly_total
 
                 if monthly_total > highest_cost:
                     highest_cost = monthly_total
@@ -147,6 +152,14 @@ while True:
                     lowest_month = bill["Month"]
                     lowest_year = bill["Year"]
 
+            print()
+            print("YEARLY TOTALS")
+            print("-------------------")
+
+            for year, total in year_totals.items():
+                print(f"{year}: {total:.2f}")
+
+            print()
             print(f"Highest Expense Month: {highest_month} {highest_year} ({highest_cost:.2f})")
             print(f"Lowest Expense Month: {lowest_month} {lowest_year} ({lowest_cost:.2f})")
 
