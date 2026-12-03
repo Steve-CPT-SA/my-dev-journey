@@ -47,7 +47,9 @@ while True:
     print()
     print("1. Add Bill")
     print("2. View Report")
-    print("3. Exit")
+    print("3. Edit Bill")
+    print("4. Delete Bill")
+    print("5. Exit")
 
     choice = input("Choose an option: ")
 
@@ -170,7 +172,16 @@ while True:
             print("No bills found.")
 
     elif choice == "3":
+        print("Edit Bill selected")
+        break
+
+    elif choice == "4":
+        print("Delete Bill selected")
+        break
+
+    elif choice == "5":
         print("Goodbye!")
         break
+    
     else:
         print("Invalid option")
