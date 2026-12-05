@@ -176,23 +176,42 @@ while True:
 
         year = get_valid_year()
         month = get_valid_month()
+
         bill_found = False
+
+        bills = []
 
         with open("bills.csv", "r") as file:
             reader = csv.DictReader(file)
+
             for row in reader:
-                if row["Year"] == year and row["Month"] == month:
-                    bill_found = True
-                    print("\nBill found.")
-                    print(f"Electricity Cost: {row['ElectricityCost']}")
-                    print(f"Water Cost: {row['WaterCost']}")
-                    break
+                bills.append(row)
+
+        for row in bills:
+            if row["Year"] == year and row["Month"] == month:
+                bill_found = True
+
+                print("\nBill found.")
+                print(f"Electricity Cost: {row['ElectricityCost']}")
+                print(f"Water Cost: {row['WaterCost']}")
+                print("-----------------------")
+
+                new_electricity = get_valid_cost("Enter new electricity cost: ")
+                new_water = get_valid_cost("Enter new water cost: ")
+
+                row["ElectricityCost"] = new_electricity
+                row["WaterCost"] = new_water
+
+                with open("bills.csv", "w", newline="") as file:
+                    writer = csv.DictWriter(file, fieldnames=["Year", "Month", "ElectricityCost", "WaterCost"])
+
+                    writer.writeheader()
+                    writer.writerows(bills)
+
+                print("Bill saved successfully.")
+                break
         if not bill_found:
             print("No matching bill found.")
-
-        
-
-        
 
     elif choice == "4":
         print("Delete Bill selected")
