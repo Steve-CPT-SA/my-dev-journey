@@ -173,11 +173,30 @@ while True:
 
     elif choice == "3":
         print("Edit Bill selected")
-        break
+
+        year = get_valid_year()
+        month = get_valid_month()
+        bill_found = False
+
+        with open("bills.csv", "r") as file:
+            reader = csv.DictReader(file)
+            for row in reader:
+                if row["Year"] == year and row["Month"] == month:
+                    bill_found = True
+                    print("\nBill found.")
+                    print(f"Electricity Cost: {row['ElectricityCost']}")
+                    print(f"Water Cost: {row['WaterCost']}")
+                    break
+        if not bill_found:
+            print("No matching bill found.")
+
+        
+
+        
 
     elif choice == "4":
         print("Delete Bill selected")
-        break
+        
 
     elif choice == "5":
         print("Goodbye!")
