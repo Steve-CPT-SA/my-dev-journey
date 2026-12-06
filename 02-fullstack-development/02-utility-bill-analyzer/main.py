@@ -249,6 +249,9 @@ while True:
                     print("Deletion cancelled.")
                     print("-----------------------")
                     break
+
+        if not bill_found:
+            print("No matching bill found.")
         
     elif choice == "5":
         print("Goodbye!")
