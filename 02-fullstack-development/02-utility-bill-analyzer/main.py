@@ -178,10 +178,14 @@ while True:
         bill_found = False
         bills = []
 
-        with open("bills.csv", "r") as file:
-            reader = csv.DictReader(file)
-            for row in reader:
-                bills.append(row)
+        if not os.path.exists("bills.csv"):
+            print("No bill data found yet.")
+
+        else:
+            with open("bills.csv", "r") as file:
+                reader = csv.DictReader(file)
+                for row in reader:
+                    bills.append(row)
 
         for row in bills:
             if row["Year"] == year and row["Month"] == month:
@@ -218,10 +222,13 @@ while True:
         bill_found = False
         bills = []
 
-        with open("bills.csv", "r") as file:
-            reader = csv.DictReader(file)
-            for row in reader:
-                bills.append(row)
+        if not os.path.exists("bills.csv"):
+            print("No bill data found yet.")
+        else:
+            with open("bills.csv", "r") as file:
+                reader = csv.DictReader(file)
+                for row in reader:
+                    bills.append(row)
 
         for row in bills:
             if row["Year"] == year and row["Month"] == month:
