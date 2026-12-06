@@ -164,7 +164,6 @@ while True:
             print()
             print(f"Highest Expense Month: {highest_month} {highest_year} ({highest_cost:.2f})")
             print(f"Lowest Expense Month: {lowest_month} {lowest_year} ({lowest_cost:.2f})")
-
             print()
             print("-------------------")
             print("End of Report")
@@ -176,14 +175,11 @@ while True:
 
         year = get_valid_year()
         month = get_valid_month()
-
         bill_found = False
-
         bills = []
 
         with open("bills.csv", "r") as file:
             reader = csv.DictReader(file)
-
             for row in reader:
                 bills.append(row)
 
@@ -198,25 +194,62 @@ while True:
 
                 new_electricity = get_valid_cost("Enter new electricity cost: ")
                 new_water = get_valid_cost("Enter new water cost: ")
-
                 row["ElectricityCost"] = new_electricity
                 row["WaterCost"] = new_water
 
                 with open("bills.csv", "w", newline="") as file:
                     writer = csv.DictWriter(file, fieldnames=["Year", "Month", "ElectricityCost", "WaterCost"])
-
                     writer.writeheader()
                     writer.writerows(bills)
 
                 print("Bill saved successfully.")
                 break
+
         if not bill_found:
             print("No matching bill found.")
 
     elif choice == "4":
         print("Delete Bill selected")
-        
+        print("------------------------")
+        print()
 
+        year = get_valid_year()
+        month = get_valid_month()
+        bill_found = False
+        bills = []
+
+        with open("bills.csv", "r") as file:
+            reader = csv.DictReader(file)
+            for row in reader:
+                bills.append(row)
+
+        for row in bills:
+            if row["Year"] == year and row["Month"] == month:
+                bill_found = True
+
+                print("\nBill found.")
+                print("-----------------------")
+                print(f"Electricity Cost: {row['ElectricityCost']}")
+                print(f"Water Cost: {row['WaterCost']}")
+                print("-----------------------")
+
+                confirm = input("Delete this bill? (y/n): ")
+                if confirm.lower() == "y":
+                    bills.remove(row)
+
+                    with open("bills.csv", "w", newline="") as file:
+                        writer = csv.DictWriter(file, fieldnames=["Year", "Month", "ElectricityCost", "WaterCost"])
+                        writer.writeheader()
+                        writer.writerows(bills)
+
+                    print("-----------------------")
+                    print("Bill deleted successfully.")
+                    break
+                else:
+                    print("Deletion cancelled.")
+                    print("-----------------------")
+                    break
+        
     elif choice == "5":
         print("Goodbye!")
         break
