@@ -8,7 +8,7 @@ Year,Month,ElectricityCost,WaterCost
 2026,July,900,330
 2026,August,1000,350
 2026,September,980,340
-2026,October,970,350
+2026,October,970.10,350.20
 2026,November,800,325
 2026,December,890,390
 2027,January,1010,420

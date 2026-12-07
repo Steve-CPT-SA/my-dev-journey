@@ -17,11 +17,17 @@ VALID_MONTHS = [
     "December"
 ]
 
+FIELDNAMES = [
+    "Year", 
+    "Month", 
+    "ElectricityCost", 
+    "WaterCost"
+]
+
 def get_valid_year():
     while True:
         year = input("Enter year: ")
         if len(year) == 4 and year.isdigit():
-            print ("Valid input")
             return year
         print("Invalid input. Please enter a 4-digit year.")
 
@@ -29,7 +35,6 @@ def get_valid_month():
     while True:
         month = input("Enter month: ")
         if month in VALID_MONTHS:
-                print("Valid month")
                 return month
         print("Invalid month. Please enter a full month name.")
 
@@ -41,16 +46,28 @@ def get_valid_cost(prompt):
 
             if math.isnan(value) or math.isinf(value):
                 print("Invalid input. Please enter a valid number.")
-                continue
-            
+                continue            
             if value < 0:
                 print("Invalid input. Please enter a non-negative number.")
                 continue
-            else:
-                print("Valid input")
-                return cost
+            return cost
         except ValueError:
             print("Invalid input. Please enter a valid number.")
+
+def load_bills():
+    bills = []
+    if os.path.exists("bills.csv"):
+        with open("bills.csv", "r") as file:
+            reader = csv.DictReader(file)
+            for row in reader:
+                bills.append(row)
+    return bills
+
+def save_bills(bills):
+    with open("bills.csv", "w", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=FIELDNAMES)
+        writer.writeheader()
+        writer.writerows(bills)
 
 while True:
     print("Utility Bill Analyzer")
@@ -69,16 +86,12 @@ while True:
         year = get_valid_year()
         month = get_valid_month()
 
-        file_exists = os.path.exists("bills.csv")
+        bills = load_bills()
         duplicate_found = False
-
-        if file_exists:
-            with open("bills.csv", "r") as file:
-                reader = csv.DictReader(file)
-
-                for row in reader:
-                    if row["Year"] == year and row["Month"] == month:
-                        duplicate_found = True
+        for row in bills:
+            if row["Year"] == year and row["Month"] == month:
+                duplicate_found = True
+                break
 
         if duplicate_found:
             print(f"A bill already exists for {month} {year}")
@@ -88,25 +101,22 @@ while True:
             electricity_cost = get_valid_cost("Enter electricity cost: ")
             water_cost = get_valid_cost("Enter water cost: ")
 
-            with open("bills.csv", "a") as file:
-                if not file_exists:
-                    file.write("Year,Month,ElectricityCost,WaterCost\n")
-                file.write(f"{year},{month},{electricity_cost},{water_cost}\n")
+            bills.append({
+                "Year": year,
+                "Month": month,
+                "ElectricityCost": electricity_cost,
+                "WaterCost": water_cost
+            })
+            save_bills(bills)
             print("Bill saved successfully.")
 
     elif choice == "2":
         print("View Report selected")
 
-        bills = []
-        if not os.path.exists("bills.csv"):
+        bills = load_bills()
+        if not bills:
             print("No bill data found yet.")
         else:
-            with open("bills.csv", "r") as file:
-                reader = csv.DictReader(file)
-                for row in reader:
-                    bills.append(row)
-
-        if bills:
             print("Utility Bill Analyzer")
             print("UTILITY BILL REPORT")
             print("-------------------")
@@ -177,8 +187,6 @@ while True:
             print()
             print("-------------------")
             print("End of Report")
-        else:
-            print("No bills found.")
 
     elif choice == "3":
         print("Edit Bill selected")
@@ -186,16 +194,10 @@ while True:
         year = get_valid_year()
         month = get_valid_month()
         bill_found = False
-        bills = []
+        bills = load_bills()
 
-        if not os.path.exists("bills.csv"):
+        if not bills:
             print("No bill data found yet.")
-
-        else:
-            with open("bills.csv", "r") as file:
-                reader = csv.DictReader(file)
-                for row in reader:
-                    bills.append(row)
 
         for row in bills:
             if row["Year"] == year and row["Month"] == month:
@@ -211,10 +213,7 @@ while True:
                 row["ElectricityCost"] = new_electricity
                 row["WaterCost"] = new_water
 
-                with open("bills.csv", "w", newline="") as file:
-                    writer = csv.DictWriter(file, fieldnames=["Year", "Month", "ElectricityCost", "WaterCost"])
-                    writer.writeheader()
-                    writer.writerows(bills)
+                save_bills(bills)
 
                 print("Bill saved successfully.")
                 break
@@ -230,15 +229,10 @@ while True:
         year = get_valid_year()
         month = get_valid_month()
         bill_found = False
-        bills = []
+        bills = load_bills()
 
-        if not os.path.exists("bills.csv"):
+        if not bills:
             print("No bill data found yet.")
-        else:
-            with open("bills.csv", "r") as file:
-                reader = csv.DictReader(file)
-                for row in reader:
-                    bills.append(row)
 
         for row in bills:
             if row["Year"] == year and row["Month"] == month:
@@ -254,10 +248,7 @@ while True:
                 if confirm.lower() == "y":
                     bills.remove(row)
 
-                    with open("bills.csv", "w", newline="") as file:
-                        writer = csv.DictWriter(file, fieldnames=["Year", "Month", "ElectricityCost", "WaterCost"])
-                        writer.writeheader()
-                        writer.writerows(bills)
+                    save_bills(bills)
 
                     print("-----------------------")
                     print("Bill deleted successfully.")
