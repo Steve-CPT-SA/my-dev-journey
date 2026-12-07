@@ -1,5 +1,6 @@
 import csv
 import os
+import math
 
 VALID_MONTHS = [
     "January",
@@ -36,9 +37,18 @@ def get_valid_cost(prompt):
     while True:
         cost = input(prompt)
         try:
-            float(cost)
-            print("Valid input")
-            return cost
+            value = float(cost)
+
+            if math.isnan(value) or math.isinf(value):
+                print("Invalid input. Please enter a valid number.")
+                continue
+            
+            if value < 0:
+                print("Invalid input. Please enter a non-negative number.")
+                continue
+            else:
+                print("Valid input")
+                return cost
         except ValueError:
             print("Invalid input. Please enter a valid number.")
 
