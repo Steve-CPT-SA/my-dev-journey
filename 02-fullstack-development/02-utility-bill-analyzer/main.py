@@ -50,7 +50,7 @@ def get_valid_cost(prompt):
             if value < 0:
                 print("Invalid input. Please enter a non-negative number.")
                 continue
-            return cost
+            return f"{value:.2f}"
         except ValueError:
             print("Invalid input. Please enter a valid number.")
 
@@ -69,6 +69,12 @@ def save_bills(bills):
         writer.writeheader()
         writer.writerows(bills)
 
+def find_bill(bills, year, month):
+    for row in bills:
+        if row["Year"] == year and row["Month"] == month:
+            return row
+    return None
+
 while True:
     print("Utility Bill Analyzer")
     print()
@@ -85,15 +91,10 @@ while True:
 
         year = get_valid_year()
         month = get_valid_month()
-
         bills = load_bills()
-        duplicate_found = False
-        for row in bills:
-            if row["Year"] == year and row["Month"] == month:
-                duplicate_found = True
-                break
+        bill = find_bill(bills, year, month)
 
-        if duplicate_found:
+        if bill:
             print(f"A bill already exists for {month} {year}")
             print("Record was not saved.")
         else:
@@ -199,27 +200,27 @@ while True:
         if not bills:
             print("No bill data found yet.")
 
-        for row in bills:
-            if row["Year"] == year and row["Month"] == month:
-                bill_found = True
+        bill = find_bill(bills, year, month)
+        if bill:
+            bill_found = True
 
-                print("\nBill found.")
-                print(f"Electricity Cost: {row['ElectricityCost']}")
-                print(f"Water Cost: {row['WaterCost']}")
-                print("-----------------------")
+            print("\nBill found.")
+            print(f"Electricity Cost: {bill['ElectricityCost']}")
+            print(f"Water Cost: {bill['WaterCost']}")
+            print("-----------------------")
 
-                new_electricity = get_valid_cost("Enter new electricity cost: ")
-                new_water = get_valid_cost("Enter new water cost: ")
-                row["ElectricityCost"] = new_electricity
-                row["WaterCost"] = new_water
+            new_electricity = get_valid_cost("Enter new electricity cost: ")
+            new_water = get_valid_cost("Enter new water cost: ")
+            bill["ElectricityCost"] = new_electricity
+            bill["WaterCost"] = new_water
 
-                save_bills(bills)
+            save_bills(bills)
 
-                print("Bill saved successfully.")
-                break
+            print("Bill saved successfully.")
 
         if not bill_found:
             print("No matching bill found.")
+            continue
 
     elif choice == "4":
         print("Delete Bill selected")
@@ -234,33 +235,34 @@ while True:
         if not bills:
             print("No bill data found yet.")
 
-        for row in bills:
-            if row["Year"] == year and row["Month"] == month:
-                bill_found = True
+        bill = find_bill(bills, year, month)
+        if bill:
+            bill_found = True
 
-                print("\nBill found.")
+            print("\nBill found.")
+            print("-----------------------")
+            print(f"Electricity Cost: {bill['ElectricityCost']}")
+            print(f"Water Cost: {bill['WaterCost']}")
+            print("-----------------------")
+
+            confirm = input("Delete this bill? (y/n): ")
+            if confirm.lower() == "y":
+                bills.remove(bill)
+
+                save_bills(bills)
+
                 print("-----------------------")
-                print(f"Electricity Cost: {row['ElectricityCost']}")
-                print(f"Water Cost: {row['WaterCost']}")
+                print("Bill deleted successfully.")
+
+            else:
+                print("Deletion cancelled.")
                 print("-----------------------")
-
-                confirm = input("Delete this bill? (y/n): ")
-                if confirm.lower() == "y":
-                    bills.remove(row)
-
-                    save_bills(bills)
-
-                    print("-----------------------")
-                    print("Bill deleted successfully.")
-                    break
-                else:
-                    print("Deletion cancelled.")
-                    print("-----------------------")
-                    break
+                break
 
         if not bill_found:
             print("No matching bill found.")
-        
+            continue
+
     elif choice == "5":
         print("Goodbye!")
         break
