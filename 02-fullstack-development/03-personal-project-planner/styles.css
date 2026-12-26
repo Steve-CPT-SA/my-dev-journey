@@ -173,3 +173,46 @@ body {
     color: var(--color-text-primary);
     transition: background-color var(--transition-normal), color var(--transition-normal);
 }
+
+/* ========================================
+   6. MAIN LAYOUT
+======================================== */
+
+.container {
+    width: min(100% - 2rem, 1200px);
+    margin-inline: auto;
+    padding-block: var(--space-8);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+}
+
+@media (min-width: 769px) {
+    .container {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 13fr);
+    }
+}
+
+/* ========================================
+   7. PAGE HEADER
+======================================== */
+
+.page-header {
+    width: min(100% - 2rem, 1200px);
+    margin-inline: auto;
+    padding-block: var(--space-8);
+}
+
+.page-header__title {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: var(--space-2);
+}
+
+.page-header__description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-base);
+    line-height: 1.5;
+}
